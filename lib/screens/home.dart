@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:meditrack/datasource/modals/medicine_data.dart';
+import 'package:meditrack/routes/routes.dart';
 import 'package:meditrack/widgets/FilterBox.dart';
 import 'package:meditrack/widgets/app_bar.dart';
 
@@ -40,9 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(),
-      body: Container(
+    return  Container(
         padding: EdgeInsets.all(10),
         child: Column(
           children: [
@@ -76,6 +76,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           itemCount: items.length,
                           itemBuilder: (context, index) {
                             return ListTile(
+                              onTap: () {
+                                context.push("${Routes.medicine}/$index");
+                              },
                               leading: CircleAvatar(child: Icon(Icons.person)),
                               title: Text(items[index].name),
                               trailing: InkWell(
@@ -92,28 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ],
-        ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        showSelectedLabels: false,
-        selectedIconTheme: IconThemeData(size: 30),
-        showUnselectedLabels: false,
-        currentIndex: selectedIndex,
-        elevation: 20,
-        onTap: (value) {
-          setState(() {
-            selectedIndex = value;
-          });
-        },
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.add), label: "Add"),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: "settings",
-          ),
-        ],
-      ),
-    );
+        ));
+
   }
 }

@@ -20,10 +20,11 @@ class _SplashScreenState extends State<SplashScreen> {
     box = Hive.box<MedicineData>('Medicines');
     box.add(
       MedicineData(
-        name: "${box.values.length}",
+        name: "Medicine Data ${box.values.length}",
         expiryDate: DateTime.now(),
-        imagePath: "",
-        note: "",
+        imagePath: "ssample url",
+        note: "A HeadAche Medcine"
+            "",
       ),
     );
 

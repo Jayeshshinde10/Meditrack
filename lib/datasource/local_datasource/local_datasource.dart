@@ -14,5 +14,6 @@ class LocalDatasource {
   }
 
   void updateMedicineDatails(MedicineData data, int index) {}
+
   void deleteMedicineDatails(int index) {}
 }

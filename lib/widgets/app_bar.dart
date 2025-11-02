@@ -27,7 +27,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               onTap: () {
                 context.pop();
               },
-              child: Icon(Icons.cancel_outlined),
+              child: Icon(Icons.arrow_back_ios),
             )
           : SizedBox(),
       title: Text(title),
